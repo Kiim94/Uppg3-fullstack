@@ -29,7 +29,7 @@ button{
     font-weight: 500;
     border: none;
     max-width: fit-content;
-    margin: 0 auto;
+    margin:0;
     box-shadow: 4px 5px 10px rgba(0, 0, 0, 0.4);
     padding: 0.5rem 1rem;
     background-color: slateblue;
@@ -42,7 +42,6 @@ button:hover {
     background-color: rgb(60, 52, 114);
     cursor: pointer;
 }
-
 
 @media (max-width:750px){
     html{

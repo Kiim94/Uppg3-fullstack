@@ -71,88 +71,102 @@ function removeName(id) {
 </script>
 <template>
     <main>
-        <section>
-            <h1>Vue-övningar</h1>
-            <p>På denna sida tänkte jag öva på Vue.js. Det kan se ganska rörigt ut, men är tänkt att senare fungera som
-                en slags lathund.</p>
-        </section>
+        <h1>Vue-övningar</h1>
+        <p>På denna sida tänkte jag öva på Vue.js. Det kan se ganska rörigt ut, men är tänkt att senare fungera som
+            en slags lathund.</p>
+        <div class="cards">
+            <section>
+                <h2>Räknare</h2>
+                <p>Aktuellt värde: {{ counter }}</p>
+                <button @click="counter++" class="btn-practice">Öka värdet</button>
+                <button @click="counter--" :disabled="counter === 0" class="btn-practice">Minska värdet</button>
+            </section>
 
-        <section>
-            <h2>Räknare</h2>
-            <p>Aktuellt värde: {{ counter }}</p>
-            <button @click="counter++">Öka värdet</button>
-            <button @click="counter--" :disabled="counter === 0">Minska värdet</button>
-        </section>
+            <section>
+                <h2>Dynamisk text</h2>
+                <p>Skriv något i input nedan och se det här: {{ text }}</p>
+                <input v-model="text" placeholder="Skriv här...">
+            </section>
 
-        <section>
-            <h2>Dynamisk text</h2>
-            <p>Skriv något i input nedan och se det här: {{ text }}</p>
-            <input v-model="text" placeholder="Skriv här...">
-        </section>
-
-        <section>
-            <h2>Test attribut</h2>
-            <p ">Hur mår jag idag?</p>
+            <section>
+                <h2>Test attribut</h2>
+                <p ">Hur mår jag idag?</p>
             <p v-if="isHappy" :class="{ happy: isHappy }">Jag är glad!</p>
-            <p v-else-if="!isHappy" :class="{ sad: !isHappy }">Jag är ledsen...</p>
-            <button @click="isHappy = !isHappy">Ändra mood</button>
+                <p v-else-if="!isHappy" :class="{ sad: !isHappy }">Jag är ledsen...</p>
+                <button @click="isHappy = !isHappy" class="btn-practice">Ändra mood</button>
 
-            <p v-show="showMessage" class="secret">Secret message, hush</p>
-            <button @click="showMessage = !showMessage">{{ showMessage ? "Dölj" : "Visa" }}</button>
-        </section>
+                <!--
+                v-for används för att upprepa ett element. n in 2 betyder att jag vill skapa elementet två gånger. 
+                n är variabelnamnet jag själv valt (kunde varit i, banan eller smiley) 
+                :key ger varje element en unik identifierare
+                
+                I JS blir det ungefär: for(let i = 1; i <= 2; i++)
+                -->
+                <p>Här är ett hemligt meddelande <span v-for="n in 2" v-bind:key="n" style="font-size:2rem;">🤫</span>
+                </p>
+                <!--
+                v-show: styr om elementet visas eller ej. Elementet finns kvar, men fungerar som om det toggler med display: none-->
+                <p v-show="showMessage" class="secret">Så hemligt att det inte existerar! <span
+                        style="font-size:2rem">🤯</span></p>
+                <button @click="showMessage = !showMessage" class="btn-practice">{{ showMessage ? "Dölj" : "Visa"
+                }}</button>
+            </section>
 
-        <section>
-            <h2>Formulär</h2>
-            <p>Övning med formulär</p>
-            <form @submit.prevent="addBook">
-                <label for="title">Titel:</label>
-                <input v-model="newBook.title" type="text" name="title" id="title">
+            <section>
+                <h2>Formulär</h2>
+                <p>Övning med formulär</p>
+                <form @submit.prevent="addBook">
+                    <label for="title">Titel:</label>
+                    <input v-model="newBook.title" type="text" name="title" id="title">
 
-                <label for="author">Författare:</label>
-                <input v-model="newBook.author" type="text" name="author" id="author">
+                    <label for="author">Författare:</label>
+                    <input v-model="newBook.author" type="text" name="author" id="author">
 
-                <label for="year">År:</label>
-                <input v-model="newBook.year" type="text" name="year" id="year">
+                    <label for="year">År:</label>
+                    <input v-model="newBook.year" type="text" name="year" id="year">
 
-                <button type="submit">Lägg till</button>
-            </form>
-        </section>
+                    <button type="submit" class="btn-practice">Lägg till</button>
+                </form>
+            </section>
 
-        <section>
-            <h2>Lista med v-for</h2>
-            <!-- Upprepa element, och fyll i med info från dynamisk array (books). :key gör att Vue kan hålla reda på de olika elementen och uppdatera-->
-            <div class="bookCard" v-for="book in books" :key="book.id">
-                <!-- Sedan book.title för att bestämma vilken ordning delar från objekt ska visas-->
-                <h3>{{ book.title }}</h3>
-                <p>Författare: {{ book.author }}</p>
-                <p>År: {{ book.year }}</p>
+            <section>
+                <h2>Lista med v-for</h2>
+                <!-- Upprepa element, och fyll i med info från dynamisk array (books). :key gör att Vue kan hålla reda på de olika elementen och uppdatera-->
+                <div class="bookCard" v-for="book in books" :key="book.id">
+                    <!-- Sedan book.title för att bestämma vilken ordning delar från objekt ska visas-->
+                    <h3>{{ book.title }}</h3>
+                    <p>Författare: {{ book.author }}</p>
+                    <p>År: {{ book.year }}</p>
 
-            </div>
-        </section>
+                </div>
+            </section>
 
 
 
-        <section>
-            <h2>Props och Emit</h2>
-            <p>Barnet behöver en defineProps(), föräldern en import av komponenten:</p>
-            <p>Med defineEmits() ger man barnet möjlighet att kommunicera med föräldern. En defineEmits() hos barnet,
-                bestämmer vad som ska skickas,
-                en funktion hos föräldern som tar emot det som skickas. Går därefter att använda (se meddelandet efter
-                knappen "Hej från barnet" har
-                klickats på).
-            </p>
-            <!-- v-bind: används för att binda ett värde till HTML attribut eller komponent-props. -->
-            <Greeting v-bind:name="Besökare" v-bind:age="24" @greet="handleGreeting"></Greeting>
-            <p>{{ greeting }}</p>
+            <section>
+                <h2>Props och Emit</h2>
+                <p>Barnet behöver en defineProps(), föräldern en import av komponenten:</p>
+                <p>Med defineEmits() ger man barnet möjlighet att kommunicera med föräldern. En defineEmits() hos
+                    barnet,
+                    bestämmer vad som ska skickas,
+                    en funktion hos föräldern som tar emot det som skickas. Går därefter att använda (se meddelandet
+                    efter
+                    knappen "Hej från barnet" har
+                    klickats på).
+                </p>
+                <!-- v-bind: används för att binda ett värde till HTML attribut eller komponent-props. -->
+                <Greeting v-bind:name="Besökare" v-bind:age="24" @greet="handleGreeting"></Greeting>
+                <p>{{ greeting }}</p>
 
-            <p>Övningen nedan gjordes med props och emit, för att både ta emot/visa information och ta bort ett namn
-                tillfälligt.</p>
-            <ul>
-                <li v-for="person in names" :key="person.id">
-                    <NameCard v-bind:name="person.name" :id="person.id" @delete="removeName"></NameCard>
-                </li>
-            </ul>
-        </section>
+                <p>Övningen nedan gjordes med props och emit, för att både ta emot/visa information och ta bort ett namn
+                    tillfälligt.</p>
+                <ul>
+                    <li v-for="person in names" :key="person.id">
+                        <NameCard v-bind:name="person.name" :id="person.id" @delete="removeName"></NameCard>
+                    </li>
+                </ul>
+            </section>
+        </div>
     </main>
 </template>
 
@@ -167,11 +181,15 @@ function removeName(id) {
     font-weight: bold;
 }
 
-main {
+.cards {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     margin: 1rem auto;
     gap: 1rem;
+}
+
+.btn-practice {
+    margin-right: 0.5rem;
 }
 
 section {
@@ -181,8 +199,8 @@ section {
 }
 
 .secret {
-    background-color: darksalmon;
-    color: darkslategrey;
+    background-color: firebrick;
+    color: white;
     max-width: 400px;
     padding: 1rem;
 }
@@ -209,6 +227,7 @@ form {
     flex-direction: column;
     gap: 1rem;
 }
+
 
 @media (max-width:750px) {
     main {

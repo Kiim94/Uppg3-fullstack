@@ -41,7 +41,7 @@ function submitGame() {
             <label for="notDone">Inte avklarad</label>
             <input type="radio" id="notDone" name="status" v-model="props.newGame.completed" :value="false">
         </div>
-        <button type="submit">Spara spel</button>
+        <button type="submit" class="btn-form">Spara spel</button>
     </form>
 </template>
 
@@ -67,5 +67,9 @@ form input {
     font-size: 1.1rem;
     padding: 0.5rem;
 
+}
+
+.btn-form {
+    margin: 0 auto;
 }
 </style>

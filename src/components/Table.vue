@@ -31,7 +31,7 @@ function deleteGame(id) {
                     <td>{{ game.genre }}</td>
                     <td>{{ game.releaseYear }}</td>
                     <td>{{ game.completed ? "Done" : "Not done" }}</td>
-                    <td><button @click="deleteGame(game._id)">Radera</button></td>
+                    <td><button @click="deleteGame(game._id)" class="btn-table">Radera</button></td>
                 </tr>
             </tbody>
         </table>
@@ -60,21 +60,18 @@ tr:nth-child(even) {
     background-color: rgb(164, 158, 204);
 }
 
-table button {
-    border: none;
-    margin: 0 auto;
+.btn-table {
     display: block;
     width: 100%;
     padding: 1rem;
-    cursor: pointer;
+    margin: 0 auto;
     background-color: tomato;
     color: white;
     font-weight: bold;
     font-size: 1rem;
-    transition: 0.3s ease;
 }
 
-table button:hover {
+.btn-table:hover {
     background-color: red;
 }
 

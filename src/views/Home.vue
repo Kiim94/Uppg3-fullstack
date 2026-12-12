@@ -19,7 +19,9 @@
                 samt
                 lägga till nya om du vill.
             </p>
-            <p>Sidan Tankar innehåller mina tankar kring vad jag tyckte gick bra, dåligt, installation med mera.</p>
+            <p>Sidan Tankar innehåller mina tankar kring vad jag tyckte gick bra, dåligt, installation med mera. Kan
+                vara kaotisk – beträdes på egen risk.
+            </p>
             <p>Slutligen har jag en sida som inte var med i uppgiftskravet, men som jag gärna ville behålla för
                 framtiden:
                 en övningssida som heter Övning. Där har jag testat olika Vue.js funktioner och koncept som reaktiv
