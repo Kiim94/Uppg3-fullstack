@@ -1,32 +1,43 @@
 <script setup>
 
 const props = defineProps(["games"]);
+
+//måste göra en emit för att skicka tillbaka info för radering
+const emit = defineEmits(["delete"]);
+
+//blev lite frustrerad över denna: trodde det var props.game._id och olika varianter med id. Men det är oviktigt
+//skicka med vad som helst variabel-namn, det fungerar. Skrev id så man vet själv att det är det som ska hanteras
+function deleteGame(id) {
+    emit("delete", id);
+}
 </script>
 <template>
-    <table>
-        <thead>
-            <tr>
-                <th>Titel</th>
-                <th>Genre</th>
-                <th>Utgivningsår</th>
-                <th>Status</th>
-                <th>Hantera</th>
-            </tr>
-        </thead>
-        <!--:key = attribut som används med v-for. fungerar som unik identifierare, här med game._id
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Titel</th>
+                    <th>Genre</th>
+                    <th>Utgivningsår</th>
+                    <th>Status</th>
+                    <th>Hantera</th>
+                </tr>
+            </thead>
+            <!--:key = attribut som används med v-for. fungerar som unik identifierare, här med game._id
         Tänkt typ primary key i MySQL-->
-        <tbody>
-            <tr v-for="game in props.games" :key="game._id">
-                <td>{{ game.title }}</td>
-                <td>{{ game.genre }}</td>
-                <td>{{ game.releaseYear }}</td>
-                <td>{{ game.completed ? "Done" : "Not done" }}</td>
-                <td><button @click="removeGame(game._id)">Radera</button></td>
-            </tr>
-        </tbody>
-    </table>
+            <tbody>
+                <tr v-for="game in props.games" :key="game._id">
+                    <td>{{ game.title }}</td>
+                    <td>{{ game.genre }}</td>
+                    <td>{{ game.releaseYear }}</td>
+                    <td>{{ game.completed ? "Done" : "Not done" }}</td>
+                    <td><button @click="deleteGame(game._id)">Radera</button></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
 </template>
-<style scoped>
+<style>
 table {
     border-collapse: collapse;
     width: 100%;
@@ -65,5 +76,10 @@ table button {
 
 table button:hover {
     background-color: red;
+}
+
+.table-wrap {
+    width: 100%;
+    overflow-x: auto;
 }
 </style>

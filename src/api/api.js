@@ -15,6 +15,8 @@ export async function getGames(){
 
 
 export async function createGame(game){
+    console.log("Skickar följande spel: ", game);
+
     const response = await fetch(`${API_URL}/games`, {
         method: "POST",
         headers: { "Content-Type": "application/json"},
@@ -33,6 +35,6 @@ export async function deleteGame(_id){
         method:"DELETE"
     });
     if(!response.ok){
-        throw new Error("Kunde inte radera");
+        throw new Error("Kunde inte radera spelet");
     }
 }

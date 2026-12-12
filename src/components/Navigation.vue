@@ -7,6 +7,8 @@
 
         <router-link to="/thoughts">TANKAR</router-link>
 
+        <router-link to="/practice">ÖVNING</router-link>
+
     </nav>
 </template>
 
@@ -32,5 +34,11 @@ a:hover {
     color: #ccb39e;
     background-color: rgb(93, 80, 177);
 
+}
+
+@media (max-width:750px) {
+    nav {
+        gap: 0.5rem;
+    }
 }
 </style>

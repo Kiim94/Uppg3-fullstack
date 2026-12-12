@@ -15,9 +15,42 @@ body{
 }
 
 main{
+    width:100%;
     max-width:1200px;
     margin:0 auto;
 }
 section{
     padding:0 2rem;
+
+}
+
+button{
+    font-size: 1.1rem;
+    font-weight: 500;
+    border: none;
+    max-width: fit-content;
+    margin: 0 auto;
+    box-shadow: 4px 5px 10px rgba(0, 0, 0, 0.4);
+    padding: 0.5rem 1rem;
+    background-color: slateblue;
+    color: #ffd3ac;
+    transition: 0.3s ease;
+}
+
+button:hover {
+    color: #e7cdb7;
+    background-color: rgb(60, 52, 114);
+    cursor: pointer;
+}
+
+
+@media (max-width:750px){
+    html{
+        font-size:15px;
+    }
+}
+@media (max-width:450px){
+    html{
+        font-size:14px;
+    }
 }
