@@ -1,8 +1,29 @@
 <script setup>
 //imports
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import Greeting from "../components/practice/Greeting.vue";
 import NameCard from "../components/practice/NameCard.vue";
+import { getGames, createGame, deleteGame } from "../api/api.js";
+import GameList from "../components/practice/GameList.vue";
+
+onMounted(() => {
+    loadGames();
+})
+
+const practiceGames = ref([]);
+const errorMsg = ref("");
+
+async function loadGames() {
+    errorMsg.value = "";
+
+    try {
+        //för att visa spelen behöver vi deras värden: vi väntar in getGames() så vi kan se detta
+        practiceGames.value = await getGames();
+
+    } catch (err) {
+        errorMsg.value = err.message;
+    }
+}
 
 //skapa en räknare, börja med 0
 const counter = ref(0);
@@ -68,6 +89,11 @@ const names = ref([{ id: 1, name: "Anna" }, { id: 2, name: "Erik" }, { id: 3, na
 function removeName(id) {
     names.value = names.value.filter(person => person.id !== id);
 }
+
+const selectedGame = ref(null);
+function selectGame(game) {
+    selectedGame.value = game;
+}
 </script>
 <template>
     <main>
@@ -79,7 +105,7 @@ function removeName(id) {
                 <h2>Räknare</h2>
                 <p>Aktuellt värde: {{ counter }}</p>
                 <button @click="counter++" class="btn-practice">Öka värdet</button>
-                <button @click="counter--" :disabled="counter === 0" class="btn-practice">Minska värdet</button>
+                <button @click="counter--" v-bind:disabled="counter === 0" class="btn-practice">Minska värdet</button>
             </section>
 
             <section>
@@ -91,8 +117,8 @@ function removeName(id) {
             <section>
                 <h2>Test attribut</h2>
                 <p ">Hur mår jag idag?</p>
-            <p v-if="isHappy" :class="{ happy: isHappy }">Jag är glad!</p>
-                <p v-else-if="!isHappy" :class="{ sad: !isHappy }">Jag är ledsen...</p>
+            <p v-if="isHappy" v-bind:class="{ happy: isHappy }">Jag är glad!</p>
+                <p v-else-if="!isHappy" v-bind:class="{ sad: !isHappy }">Jag är ledsen...</p>
                 <button @click="isHappy = !isHappy" class="btn-practice">Ändra mood</button>
 
                 <!--
@@ -132,7 +158,7 @@ function removeName(id) {
             <section>
                 <h2>Lista med v-for</h2>
                 <!-- Upprepa element, och fyll i med info från dynamisk array (books). :key gör att Vue kan hålla reda på de olika elementen och uppdatera-->
-                <div class="bookCard" v-for="book in books" :key="book.id">
+                <div class="bookCard" v-for="book in books" v-bind:key="book.id">
                     <!-- Sedan book.title för att bestämma vilken ordning delar från objekt ska visas-->
                     <h3>{{ book.title }}</h3>
                     <p>Författare: {{ book.author }}</p>
@@ -155,16 +181,28 @@ function removeName(id) {
                     klickats på).
                 </p>
                 <!-- v-bind: används för att binda ett värde till HTML attribut eller komponent-props. -->
-                <Greeting v-bind:name="Besökare" v-bind:age="24" @greet="handleGreeting"></Greeting>
+                <Greeting v-bind:name="'Besökare'" v-bind:age="24" @greet="handleGreeting"></Greeting>
                 <p>{{ greeting }}</p>
 
                 <p>Övningen nedan gjordes med props och emit, för att både ta emot/visa information och ta bort ett namn
                     tillfälligt.</p>
                 <ul>
-                    <li v-for="person in names" :key="person.id">
-                        <NameCard v-bind:name="person.name" :id="person.id" @delete="removeName"></NameCard>
+                    <li v-for="person in names" v-bind:key="person.id">
+                        <NameCard v-bind:name="person.name" v-bind:id="person.id" @delete="removeName"></NameCard>
                     </li>
                 </ul>
+            </section>
+
+            <section>
+                <h3>Övning mer props och emit med api</h3>
+                <p>Klicka på ett spel i listan.</p>
+                <GameList v-bind:games="practiceGames" @selectGame="selectGame"></GameList>
+                <hr>
+                <div v-if="selectedGame">
+                    <h3>Valt spel:{{ selectedGame.title }}</h3>
+                    <p>Genre: {{ selectedGame.genre }}</p>
+                    <p>Släpptes: {{ selectedGame.releaseYear }}</p>
+                </div>
             </section>
         </div>
     </main>
