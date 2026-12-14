@@ -90,8 +90,9 @@
                 ovan). Som vanligt går det nog att åtgärda med mer övning och användning av Vue.js.
             </p>
             <p>Jag skulle inte ha något emot att arbeta mer med Vue.js... men då skulle jag vilja arbeta enbart med det
-                för att lära mig ordentligt. Just nu har jag mest Googlat och läst i forum hur folk har gjort utan att
-                riktigt greppa syntaxen.
+                för att lära mig ordentligt. Just nu har jag mest Googlat, kollat på YouTube, läst den officiella Vue
+                dokuementationen
+                och läst i forum hur folk har gjort utan att riktigt greppa syntaxen till 100%.
             </p>
         </section>
     </main>
@@ -101,7 +102,8 @@
 .notice {
     font-weight: bold;
     color: darkslateblue;
-    text-align: center;
+    margin: 0;
+    padding: 0;
 }
 
 ul {

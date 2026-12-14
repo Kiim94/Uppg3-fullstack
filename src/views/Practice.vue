@@ -233,7 +233,6 @@ function selectGame(game) {
 section {
     border: 1px solid darkslategray;
     border-radius: 8px;
-    padding: 1.2rem;
 }
 
 .secret {
