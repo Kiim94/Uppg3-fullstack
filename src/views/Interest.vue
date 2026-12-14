@@ -52,11 +52,15 @@ async function addGame(gameData) {
             releaseYear: "",
             completed: false
         }
+
+        //ladda om så vi ser nya tabellen
+        await loadGames();
+
+        //fånga upp eventuella fel
     } catch (err) {
         error.value = err.message;
     }
-    //ladda om så vi ser nya tabellen
-    await loadGames();
+
 }
 
 //för att radera spel behöver vi id

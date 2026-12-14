@@ -116,8 +116,8 @@ function selectGame(game) {
 
             <section>
                 <h2>Test attribut</h2>
-                <p ">Hur mår jag idag?</p>
-            <p v-if="isHappy" v-bind:class="{ happy: isHappy }">Jag är glad!</p>
+                <p>Hur mår jag idag?</p>
+                <p v-if="isHappy" v-bind:class="{ happy: isHappy }">Jag är glad!</p>
                 <p v-else-if="!isHappy" v-bind:class="{ sad: !isHappy }">Jag är ledsen...</p>
                 <button @click="isHappy = !isHappy" class="btn-practice">Ändra mood</button>
 
@@ -268,8 +268,9 @@ form {
 
 
 @media (max-width:750px) {
-    main {
+    .cards {
         grid-template-columns: 1fr;
+        margin: 0 1rem;
     }
 }
 
