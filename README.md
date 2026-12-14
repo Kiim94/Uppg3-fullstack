@@ -1,19 +1,31 @@
-# .
+# Uppgift 3 - Skapa webbapplikation med Vue.js
 
-This template should help get you started developing with Vue 3 in Vite.
+Uppgiften har gått ut på att skapa en Single-Page-Application med Vue.js. Webbplatsen i fråga ska använda det api som skapades i tidigare uppgift för att skriva ut och hanterar data från det.
 
-## Recommended IDE Setup
+Det ska finnas tre undersidor: 
+- en startsida med huvudmeny, en banner och kort information om mitt fritidsintresse.
+- en sida som konsumerar API:et och skriver ut det i exempelvis tabellformat. Det ska gå att radera data och lägga till nytt via ett formulär.
+- en informations sida som man får reflektera kring användandet av Vue.js: vad har gått bra/dåligt, något som var särskilt svårt, hur var det att komma igång.
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+> [!NOTE]
+> Utöver kravet lade jag till ytterligare en sida som heter "Övning". Från början var den inte tänkt att följa med uppgiften utan enbart som en privat övningssida som sedan skulle tas bort. Men jag tyckte att det kunde vara värt att behålla för framtiden som en lathund.
 
-## Recommended Browser Setup
+## Tekniker
+- Vue.js
+- Vue Router
+- Fetch API
+- CSS (både global och scoped)
+- Vite
+- JavaScript
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Funktionalitet
+Det går att:
+- navigera mellan de olika sidorna med hjälp av Vue Router
+- hämta speldata från externt API
+- lägga till nya spel och radera befintliga
+- visa spelen i tabellformat
+
+Nedan har automatiskt genererats genom installation av Vue.js:
 
 ## Customize configuration
 
